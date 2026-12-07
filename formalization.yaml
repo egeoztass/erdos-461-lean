@@ -1,0 +1,152 @@
+version: "v0.4"
+project:
+  name: "Two uniform lower bounds for distinct smooth components in consecutive integers"
+  description: >-
+    For each of t consecutive positive integers, multiply its prime factors
+    strictly below t, counting multiplicities. Let f(n,t) count the distinct
+    products in the interval from n + 1 to n + t. We prove in Lean that
+    f(n,t) ≥ ⌊√t⌋ for all natural n and t. We also prove that for every
+    real ε > 0, f(n,t) ≥ t^(1−ε) for all sufficiently large t, uniformly
+    in n. The uniform linear lower bound in Erdős problem
+    461 remains outside the scope of these results.
+  authors: ["Ege Öztaş"]
+  responsible_maintainers: ["Ege Öztaş"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11B75"]
+
+sources:
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors: ["Paul Erdős", "Ronald L. Graham"]
+    type: "book"
+    id: "https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf"
+    location: "Monographies de L'Enseignement Mathématique 28, Geneva, 1980, pp. 91–92"
+    relationship: "adapts"
+    note: >-
+      We study weaker bounds for the counting function in the book. The
+      authors report a lower bound of order t/log t, asymptotically stronger
+      than either bound here for each fixed ε > 0. The proofs in this
+      project do not assume that reported estimate.
+  - title: "Erdős Problems, problem 461"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "editor"
+    type: "other"
+    id: "https://www.erdosproblems.com/461"
+    relationship: "background"
+    note: "Reference for the modern statement and its uniform linear target."
+  - title: "Comment on Erdős problem 461 concerning truncation of prime powers"
+    authors: ["Pr_Huang"]
+    type: "web discussion"
+    id: "https://www.erdosproblems.com/forum/thread/461#post-8101"
+    location: "Post 8101, 25 July 2026"
+    relationship: "adapts"
+    note: >-
+      Both arguments use the truncation idea from this discussion. The
+      project caps each prime power at the largest power at most t and
+      transfers lower bounds from truncated to full components.
+  - title: "Comment on Erdős problem 461 concerning a matching of divisors"
+    authors: ["Woett"]
+    type: "web discussion"
+    id: "https://www.erdosproblems.com/forum/thread/461#post-6287"
+    location: "Post 6287, 6 May 2026"
+    relationship: "background"
+    note: >-
+      The matching approach considers divisors up to ⌊t/2⌋. The square-root
+      argument recovers each such divisor as the gcd of a pair of truncated
+      values and needs no matching hypothesis.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/461.lean"
+    relationship: "builds-on"
+    note: >-
+      Both modules reproduce the definitions Erdos461.smoothComponent
+      and Erdos461.f from The Formal Conjectures Authors under Apache-2.0.
+      The definitions were contributed by veljjanoski in https://github.com/google-deepmind/formal-conjectures/pull/6962.
+      The upstream open statement Erdos461.erdos_461 is neither an assumption
+      nor a proved declaration of this project.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/NumberTheory/Chebyshev.lean"
+    relationship: "builds-on"
+    note: >-
+      The asymptotic argument uses Mathlib's proof of the prime-counting
+      estimate Chebyshev.pi_ge_of_four_le.
+  - id: "https://github.com/ProofFleet/prooffleet/blob/42a6ad8170c1b40e50713576ea1dd35e249e2b9a/Conjectures/C0004_erdos461_smooth/src/KnownBound.lean#L207-L219"
+    relationship: "other"
+    note: >-
+      Related work consulted for context. ProofFleet's logarithmic bound
+      there depends on SimultaneousFiberLossAssumption. Neither of the two
+      theorems here imports that development or uses that assumption.
+
+status:
+  scope: >-
+    The two lower bounds hold for all starting points n ≥ 0. The first
+    includes the empty interval at t = 0. The threshold for the second may
+    depend on ε and is independent of n. We give no numerical threshold,
+    no proof of the reported t/log t bound and no resolution of problem 461.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos461.sqrt_le_f"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos461.eventually_rpow_one_sub_le_f"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI assistance included developing proof arguments, writing and
+        revising Lean code, checking statements and axioms, and preparing
+        the comparison modules, documentation and metadata.
+    - method: "agent"
+      framework: "Anthropic Claude Code"
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Claude contributed to mathematical investigation, coordination
+        and review of the underlying development. The development record
+        for the square-root bound credits Claude Opus 5.5. This version
+        attribution applies only to that recorded stage.
+  notes: >-
+    Ege Öztaş directed the investigation and requested
+    checks of the claims against the original definitions and permitted
+    axioms. Codex agents wrote Lean code for the truncation and square-root
+    arguments. AI assistance was substantial in both reasoning and code.
+    The records do not identify the underlying Codex model versions for
+    the proof work or the exact Claude version at every stage. They do
+    not support assigning individual proof lines to specific models.
+    The human maintainer is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    The original question asks for a single c > 0 with f(n,t) ≥ c·t for
+    every n and t. Both conclusions are weaker. For each fixed ε > 0 the
+    ratio t^(1−ε)/t tends to zero. The proofs retain the original strict
+    prime cutoff, multiplicity and endpoints. The empty product is 1.
+    Truncation appears only in the proof. Novelty of these proof arguments has not been established.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Codex agents separately reviewed the packaged files. They compared the definitions and quantifiers with Formal
+    Conjectures and inspected Lean's axiom reports for both underlying
+    theorems. The two deliberate placeholders in Challenge.lean specify
+    proof obligations and are excluded from the unresolved proof count.
+    No independent human mathematical review, peer review or endorsement
+    by a source author is claimed.
+
+acknowledgements: >-
+  We thank the contributors to Lean, Mathlib and Formal Conjectures.
+  The discussion of problem 461 on Erdős Problems informed the proofs.

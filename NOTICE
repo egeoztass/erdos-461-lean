@@ -1,0 +1,13 @@
+Two uniform lower bounds for distinct smooth components in consecutive integers
+Copyright 2026 Ege Öztaş
+
+This project incorporates the definitions Erdos461.smoothComponent and
+Erdos461.f from the Formal Conjectures project.
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0.
+https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/461.lean
+
+Challenge.lean and Solution.lean retain the two definition bodies and
+signatures. The surrounding imports, comments, theorem statements and proofs
+differ from the upstream file. The upstream open conjecture is not included.
+See README.md and formalization.yaml for mathematical and software credits.
